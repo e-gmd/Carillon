@@ -35,6 +35,7 @@ public partial class App : Application
 
         // ViewModels
         services.AddTransient<SirenViewModel>();
+        services.AddTransient<TimerViewModel>();
         services.AddTransient<MainViewModel>();
 
         // Views

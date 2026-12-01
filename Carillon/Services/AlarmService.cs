@@ -41,8 +41,8 @@ public class AlarmService
         Directory.CreateDirectory(appDataDirectory);
 
         _filePath = Path.Combine(appDataDirectory, "alarms.json");                       // c'est comme ça qu'on fait les chemin qui plantent pas les émulateur
-        //Process.Start("open", FileSystem.AppDataDirectory);                                       // vers fichier bakup
         _options = new(JsonSerializerDefaults.Web) { WriteIndented = true };
+        
         _= LoadAsync();
         
         /*TimeSpan time2 = new TimeSpan(18, 17, 0);
@@ -55,7 +55,7 @@ public class AlarmService
         Alarms.Add(new Alarm(date1, "maintenant"){IsActive = false});
         Alarms.Add(new Alarm(date2, "Bus pour aller danser le jerk"){IsActive = false});
         Alarms.Add(new Alarm(date3, "Teuf maison de retraite"){IsActive = false});
-        */
+        _= SaveAsync();*/
     }
     
     /// <summary>

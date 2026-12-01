@@ -7,7 +7,7 @@
     x:DataType="vm:SirenViewModel">
 
     <Grid Margin="30,10"
-          RowDefinitions="Auto,Auto,Auto,Auto,*"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"
           RowSpacing="15">
 
         <TextBlock Grid.Row="0"
@@ -40,7 +40,7 @@
         </Grid>
 
         <!-- Liste des alarmes -->
-        <ListBox Grid.Row="4"
+        <ListBox Grid.Row="5"
                  ItemsSource="{Binding Alarms}"
                  SelectedItem="{Binding SelectedAlarm, Mode=TwoWay}">
 

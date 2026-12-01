@@ -14,11 +14,7 @@
               ColumnDefinitions="Auto,*"
               Background="#263445">
 
-            <Button Grid.Column="0"
-                    Content="HOME"
-                    Padding="20,5"/>
-
-            <TextBlock Grid.Column="1"
+            <TextBlock Grid.Column="0"
                        Text="Carillon"
                        VerticalAlignment="Center"
                        Margin="20,5"
