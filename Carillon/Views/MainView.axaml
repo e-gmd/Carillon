@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Carillon.ViewModels"
+             xmlns:views="using:Carillon.Views"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Carillon.Views.MainView"
+             x:DataType="vm:MainViewModel">
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Barre supérieure -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto,*"
+              Background="#263445">
+
+            <Button Grid.Column="0"
+                    Content="HOME"
+                    Padding="20,5"/>
+
+            <TextBlock Grid.Column="1"
+                       Text="Carillon"
+                       VerticalAlignment="Center"
+                       Margin="20,5"
+                       Foreground="White"/>
+        </Grid>
+
+        <!-- Onglets -->
+        <TabControl Grid.Row="1">
+
+            <TabItem Header="Siren">
+                <views:SirenView DataContext="{Binding Siren}"/>
+            </TabItem>
+
+            <TabItem Header="Timer">
+                <views:TimerView DataContext="{Binding Timer}"/>
+            </TabItem>
+
+        </TabControl>
+
+    </Grid>
+</UserControl>

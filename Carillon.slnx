@@ -1,0 +1,11 @@
+﻿<Solution>
+  <Project Path="Carillon.Android/Carillon.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Carillon.Browser/Carillon.Browser.csproj" />
+  <Project Path="Carillon.Desktop/Carillon.Desktop.csproj" />
+  <Project Path="Carillon.iOS/Carillon.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Carillon/Carillon.csproj" />
+</Solution>

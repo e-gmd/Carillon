@@ -1,0 +1,70 @@
+
+<UserControl
+    x:Class="Carillon.Views.SirenView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Carillon.ViewModels"
+    x:DataType="vm:SirenViewModel">
+
+    <Grid Margin="30,10"
+          RowDefinitions="Auto,Auto,Auto,Auto,*"
+          RowSpacing="15">
+
+        <TextBlock Grid.Row="0"
+                   Text="Sirène"
+                   FontSize="26"
+                   FontWeight="Bold"/>
+
+        <TextBlock Grid.Row="1"
+                   Text="Nouvelle sirène"
+                   FontSize="18"/>
+
+        <TextBox Grid.Row="2"
+                 Watermark="Nom"
+                 Text="{Binding Name}"/>
+
+        <TimePicker Grid.Row="3"
+                    SelectedTime="{Binding Time}"/>
+
+        <Grid Grid.Row="4"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="20">
+
+            <Button Grid.Column="0"
+                    Content="Valider"
+                    Command="{Binding AddAlarmCommand}"/>
+
+            <Button Grid.Column="1"
+                    Content="Supprimer"
+                    Command="{Binding DeleteAlarmCommand}"/>
+        </Grid>
+
+        <!-- Liste des alarmes -->
+        <ListBox Grid.Row="4"
+                 ItemsSource="{Binding Alarms}"
+                 SelectedItem="{Binding SelectedAlarm, Mode=TwoWay}">
+
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto"
+                          Margin="0,5">
+
+                        <StackPanel Grid.Column="0"
+                                    Spacing="2">
+
+                            <TextBlock Text="{Binding Name}"
+                                       FontWeight="Bold"/>
+
+                            <TextBlock Text="{Binding Date,
+                                        StringFormat={}{0:HH:mm}}"/>
+                        </StackPanel>
+
+                        <ToggleSwitch Grid.Column="1"
+                                      IsChecked="{Binding IsActive, Mode=TwoWay}"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+    </Grid>
+</UserControl>
