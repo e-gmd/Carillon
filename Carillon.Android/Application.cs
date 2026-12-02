@@ -2,6 +2,9 @@
 using Android.Runtime;
 using Avalonia;
 using Avalonia.Android;
+using Carillon.Android.Audio;
+using Carillon.Services;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Carillon.Android
 {
@@ -11,9 +14,14 @@ namespace Carillon.Android
         protected Application(nint javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
         {
         }
-
+        
         protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
         {
+            App.ConfigurePlatformServices = services =>
+            {
+                services.AddSingleton<IAudioManager, AndroidAudioManager>();
+            };
+            
             return base.CustomizeAppBuilder(builder)
             .WithInterFont();
         }

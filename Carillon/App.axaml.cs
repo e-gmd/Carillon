@@ -24,6 +24,9 @@ public partial class App : Application
         this.AttachDeveloperTools();
 #endif
     }
+    
+    public static Action<IServiceCollection>? ConfigurePlatformServices { get; set; }
+    private IServiceProvider? _serviceProvider;
 
     public override void OnFrameworkInitializationCompleted()
     {
@@ -42,6 +45,11 @@ public partial class App : Application
         services.AddTransient<SirenView>();
         services.AddTransient<MainView>();
         services.AddTransient<MainWindow>();
+        
+        // Services spécifiques à la plateforme
+        ConfigurePlatformServices?.Invoke(services);
+
+        _serviceProvider = services.BuildServiceProvider();
 
 #if DEBUG
         services.AddLogging(logging =>

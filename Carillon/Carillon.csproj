@@ -6,7 +6,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <AvaloniaResource Include="Assets\**"/>
+        <AvaloniaResource Include="Assets\**" />
+        <EmbeddedResource Include="Assets/compoudrier.mp3" />
     </ItemGroup>
 
     <ItemGroup>

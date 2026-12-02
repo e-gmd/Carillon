@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Carillon.Models;
@@ -14,18 +16,18 @@ public class AlarmScheduler
     /// </summary>
     private readonly Dictionary<int, CancellationTokenSource> _scheduledAlarms = new();
     /// <summary>
-    /// Audio handler (to be honest i don't really understand how it works
+    /// Audio handler (to be honest id don't really understand how it works
     /// </summary>
-    /*
+    
     private readonly IAudioManager _audioManager;
-    private IAudioPlayer? _player;*/
+    private IAudioPlayer? _player;
     
     /// <summary>
     /// Set the audio manager
     /// </summary>
-    public AlarmScheduler()
+    public AlarmScheduler(IAudioManager audioManager)
     {
-        //_audioManager = AudioManager.Current;
+        _audioManager = audioManager;
     }
     
     /// <summary>
@@ -81,17 +83,27 @@ public class AlarmScheduler
     /// </summary>
     public async Task PlaySoundAsync()
     {
-        /*
         if (_player == null)
         {
-            var stream =
-                await FileSystem.OpenAppPackageFileAsync("compoudrier.mp3");
+            var assembly = Assembly.GetExecutingAssembly();
+            foreach (var resource in assembly.GetManifestResourceNames())
+            {
+                Debug.WriteLine($"Ressource trouvée : {resource}");
+            }
 
+            var stream = assembly.GetManifestResourceStream("Carillon.Assets.compoudrier.mp3");
+            Debug.WriteLine(stream == null
+                ? "ERREUR : Stream null"
+                : $"Stream récupéré : {stream.Length} bytes");
+
+
+            if (stream == null)
+                throw new FileNotFoundException("Fichier audio introuvable.");
             _player = _audioManager.CreatePlayer(stream);
-            _player.Loop = true;
+            _player.IsPlaying = true;
+        
         }
-
-        _player.Play();*/
+        _player.Play();
     }
 
     /// <summary>
@@ -99,7 +111,8 @@ public class AlarmScheduler
     /// </summary>
     public void StopSound()
     {
-        //_player?.Stop();
+        _player?.Dispose();
+        _player = null;
     }
     
 }
