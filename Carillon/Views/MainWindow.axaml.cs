@@ -1,3 +1,4 @@
+using System;
 using Avalonia.Controls;
 using Carillon.ViewModels;
 
@@ -5,9 +6,9 @@ namespace Carillon.Views;
 
 public partial class MainWindow : Window
 {
-    public MainWindow(MainViewModel viewModel)
+    public MainWindow(MainView mainView)
     {
         InitializeComponent();
-        DataContext = viewModel;
+        Content = mainView;
     }
 }

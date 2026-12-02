@@ -7,6 +7,8 @@
     </PropertyGroup>
     <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
       <MtouchLink>SdkOnly</MtouchLink>
+      <CodesignKey>Apple Development: emma.guiguemde@orange.fr (7A3LX88XA3)</CodesignKey>
+      <CodesignProvision>iOS Team Provisioning Profile: com.emma.testapp2026</CodesignProvision>
     </PropertyGroup>
 
     <ItemGroup>

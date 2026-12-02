@@ -8,5 +8,5 @@
         x:Class="Carillon.Views.MainWindow"
         Icon="/Assets/avalonia-logo.ico"
         Title="Carillon">
-        <views:MainView />
+        
 </Window>
